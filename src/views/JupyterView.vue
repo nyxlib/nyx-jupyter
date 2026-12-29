@@ -89,7 +89,7 @@ const url = computed(() => {
                     {{ server.name || server.endpoint || 'Jupyter Server' }}
                 </option>
             </select>
-            <button class="btn-sm btn-outline theme-primary" type="button" title="Reload" :disabled="!url" @click="state.reload++">
+            <button class="btn-sm btn-outline theme-secondary" type="button" title="Reload" :disabled="!url" @click="state.reload++">
                 <i class="bi bi-arrow-clockwise"></i>
             </button>
         </div>
