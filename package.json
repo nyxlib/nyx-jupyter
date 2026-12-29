@@ -1,0 +1,25 @@
+{
+    "name": "nyx-jupyter",
+    "description": "Jupyter addon for Nyx Lab.",
+    "version": "1.0.0",
+    "type": "module",
+    "main": "src/plugin.js",
+    "scripts": {
+        "lint": "eslint . --max-warnings 0",
+        "prebuild": "npm run lint",
+        "build": "webpack"
+    },
+    "author": "Jérôme ODIER",
+    "license": "GPL-3.0-only",
+    "dependencies": {
+        "vue": "^3.5.27"
+    },
+    "devDependencies": {
+        "eslint": "^10.17.0",
+        "eslint-plugin-vue": "^10.14.0",
+        "nyx-webpack-plugin": "git+https://github.com/nyxlib/nyx-webpack-plugin.git#c883dcca44a2e46fbc15caff0edad930558bd3cc",
+        "vue-loader": "^17.4.2",
+        "webpack": "^5.99.9",
+        "webpack-cli": "^6.0.1"
+    }
+}
