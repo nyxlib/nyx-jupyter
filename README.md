@@ -1,10 +1,21 @@
+[![][License img]][License]
+
+<div>
+    <a href="http://lpsc.in2p3.fr/" target="_blank">
+        <img src="https://raw.githubusercontent.com/nyxlib/nyx-node/main/docs/img/logo_lpsc.svg" height="72"></a>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <a href="http://www.in2p3.fr/" target="_blank">
+        <img src="https://raw.githubusercontent.com/nyxlib/nyx-node/main/docs/img/logo_in2p3.svg" height="72"></a>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <a href="http://www.univ-grenoble-alpes.fr/" target="_blank">
+        <img src="https://raw.githubusercontent.com/nyxlib/nyx-node/main/docs/img/logo_uga.svg" height="72"></a>
+</div>
+
 # Nyx Jupyter
 
 Jupyter addon for [Nyx Lab](https://nyxlib.org/lab/) using an iframe.
 
 ## Build
-
-Node.js 20.19+, 22.13+ or 24+.
 
 ```bash
 npm ci
@@ -47,7 +58,5 @@ Note: `file:` allows embedding from local files, including Electron's local
 application. If third-party cookies are blocked, use a same-site HTTPS
 deployment.
 
-## License
-
-GPL-3.0-only.
-
+[License]:https://www.gnu.org/licenses/gpl-3.0.txt
+[License img]:https://img.shields.io/badge/License-GPL_3.0_or_later-blue.svg
