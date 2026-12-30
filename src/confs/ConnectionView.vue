@@ -65,10 +65,10 @@ const addServer = () => {
 
     /*----------------------------------------------------------------------------------------------------------------*/
 
-  nextTick().then(() => nextTick()).then(() => {
+    nextTick().then(() => nextTick()).then(() => {
 
-      document.querySelector('.nyx-jupyter-server-' + CSS.escape(id))?.click();
-  });
+        document.querySelector(`.nyx-jupyter-server-${CSS.escape(id)}`)?.click();
+    });
 
     /*----------------------------------------------------------------------------------------------------------------*/
 };
@@ -81,7 +81,7 @@ const removeServer = () => {
 
         if(confirmed)
         {
-            configStore.globals.nyxJupyter.servers = servers.value.filter((item) => item.id !== selectedServer.value.id);
+            configStore.globals.nyxJupyter.servers = servers.value.filter(server => server.id !== selectedServerId.value);
         }
     });
 };
@@ -115,8 +115,8 @@ const removeServer = () => {
         <!-- SERVERS                                                                                                 -->
         <!-- ******************************************************************************************************* -->
 
-        <tab-pane :rank="index" :title="server.name || 'New server'" :tab-class="'nyx-jupyter-server-' + server.id"
-            v-for="(server, index) in servers" :key="server.id" @shown="selectedServerId = server.id"
+        <tab-pane :rank="index" :title="server.name || 'New server'" :tab-class="`nyx-jupyter-server-${server.id}`"
+                  v-for="(server, index) in servers" :key="server.id" @shown="selectedServerId = server.id"
         >
 
             <div class="col-12 lg:col-6 mx-auto">
@@ -130,8 +130,8 @@ const removeServer = () => {
                         <!-- *************************************************************************************** -->
 
                         <div class="form-field">
-                            <label class="form-label" :for="'name-' + server.id">Name</label>
-                            <input class="form-control form-control-sm" type="text" placeholder="Name" :id="'name-' + server.id" v-model="server.name" />
+                            <label class="form-label" :for="`name-${server.id}`">Name</label>
+                            <input class="form-control form-control-sm" type="text" placeholder="Name" :id="`name-${server.id}`" v-model="server.name" />
                         </div>
 
                         <!-- *************************************************************************************** -->
@@ -139,10 +139,8 @@ const removeServer = () => {
                         <!-- *************************************************************************************** -->
 
                         <div class="form-field">
-                            <label class="form-label" :for="'endpoint-' + server.id">Endpoint</label>
-                            <input class="form-control form-control-sm" type="url" placeholder="https://jupyter.example.org/lab" autocomplete="url"
-                                :class="{'is-invalid': server.endpoint && !isValidEndpoint(server.endpoint)}" :id="'endpoint-' + server.id" v-model.trim="server.endpoint"
-                            />
+                            <label class="form-label" :for="`endpoint-${server.id}`">Endpoint</label>
+                            <input :class="['form-control form-control-sm', {'is-invalid': server.endpoint && !isValidEndpoint(server.endpoint)}]" type="url" placeholder="https://jupyter.example.org/lab" autocomplete="url" :id="`endpoint-${server.id}`" v-model.trim="server.endpoint" />
                             <div class="invalid-feedback">Enter an HTTP(S) URL without credentials or a token.</div>
                         </div>
 
@@ -151,8 +149,8 @@ const removeServer = () => {
                         <!-- *************************************************************************************** -->
 
                         <div class="form-field">
-                            <label class="form-label" :for="'token-' + server.id">Token<sup class="fg-secondary">opt</sup></label>
-                            <input class="form-control form-control-sm" type="password" placeholder="Token" autocomplete="current-password" v-password-toggle :id="'token-' + server.id" v-model.trim="server.token" />
+                            <label class="form-label" :for="`token-${server.id}`">Token<sup class="fg-secondary">opt</sup></label>
+                            <input class="form-control form-control-sm" type="password" placeholder="Token" autocomplete="current-password" v-password-toggle :id="`token-${server.id}`" v-model.trim="server.token" />
                         </div>
 
                         <!-- *************************************************************************************** -->
