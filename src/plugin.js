@@ -14,7 +14,7 @@ export default {
     init(DEFAULT_GLOBALS, _addon, _addonName)
     {
         DEFAULT_GLOBALS.nyxJupyter = {
-            servers: [],
+            servers: {},
         };
     },
 
@@ -22,6 +22,13 @@ export default {
 
     start(addon, addonName)
     {
+        const config = addon.configStore().globals.nyxJupyter;
+
+        if(Array.isArray(config.servers))
+        {
+            config.servers = Object.fromEntries(config.servers.map(server => [server.id, server]));
+        }
+
         /*------------------------------------------------------------------------------------------------------------*/
         /* REGISTER CONFIGURATION PANEL                                                                               */
         /*------------------------------------------------------------------------------------------------------------*/

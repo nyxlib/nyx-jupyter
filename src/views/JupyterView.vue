@@ -16,7 +16,7 @@ const configStore = addon.configStore();
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 const state = reactive({
-    serverId: configStore.globals.nyxJupyter.servers[0]?.id || '',
+    serverId: Object.keys(configStore.globals.nyxJupyter.servers)[0] || '',
     reload: 0,
 });
 
@@ -24,9 +24,9 @@ const state = reactive({
 /* COMPUTED                                                                                                           */
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-const servers = computed(() => configStore.globals.nyxJupyter.servers);
+const hasServers = computed(() => Object.keys(configStore.globals.nyxJupyter.servers).length > 0);
 
-const selectedServer = computed(() => servers.value.find((server) => server.id === state.serverId));
+const selectedServer = computed(() => configStore.globals.nyxJupyter.servers[state.serverId]);
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
@@ -71,7 +71,7 @@ const url = computed(() => {
         <div class="text-center">
             <span class="spinner-grow" style="width: 2.5rem; height: 2.5rem;"></span>
             <br />
-            <span v-if="!servers.length">Configure a Jupyter Server in Settings > Jupyter.</span>
+            <span v-if="!hasServers">Configure a Jupyter Server in Settings > Jupyter.</span>
             <span v-else-if="selectedServer">Configure a valid endpoint in Settings > Jupyter.</span>
             <span v-else>Select a Jupyter Server.</span>
         </div>
@@ -84,8 +84,8 @@ const url = computed(() => {
     <teleport to="#nyx_toolbar">
 
         <div class="input-group input-group-sm" style="min-width: 250px;">
-            <select class="form-control form-control-sm" :disabled="!servers.length" v-model="state.serverId">
-                <option :value="server.id" v-for="server in servers" :key="server.id">
+            <select class="form-control form-control-sm" :disabled="!hasServers" v-model="state.serverId">
+                <option :value="id" v-for="(server, id) in configStore.globals.nyxJupyter.servers" :key="id">
                     {{ server.name || server.endpoint || 'Jupyter Server' }}
                 </option>
             </select>

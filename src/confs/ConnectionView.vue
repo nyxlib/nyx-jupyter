@@ -1,7 +1,7 @@
 <script setup>
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-import {ref, inject, computed, nextTick} from 'vue';
+import {ref, inject, nextTick} from 'vue';
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 /* VARIABLES                                                                                                          */
@@ -17,16 +17,6 @@ const configStore = addon.configStore();
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 const selectedServerId = ref('');
-
-/*--------------------------------------------------------------------------------------------------------------------*/
-/* COMPUTED                                                                                                           */
-/*--------------------------------------------------------------------------------------------------------------------*/
-
-const servers = computed(() => configStore.globals.nyxJupyter.servers);
-
-/*--------------------------------------------------------------------------------------------------------------------*/
-
-const selectedServer = computed(() => servers.value.find(server => server.id === selectedServerId.value));
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 /* FUNCTIONS                                                                                                          */
@@ -56,12 +46,12 @@ const addServer = () => {
 
     /*----------------------------------------------------------------------------------------------------------------*/
 
-    servers.value.push({
+    configStore.globals.nyxJupyter.servers[id] = {
         id: id,
         name: '',
         endpoint: '',
         token: '',
-    });
+    };
 
     /*----------------------------------------------------------------------------------------------------------------*/
 
@@ -81,7 +71,7 @@ const removeServer = () => {
 
         if(confirmed)
         {
-            configStore.globals.nyxJupyter.servers = servers.value.filter(server => server.id !== selectedServerId.value);
+            delete configStore.globals.nyxJupyter.servers[selectedServerId.value];
         }
     });
 };
@@ -98,7 +88,7 @@ const removeServer = () => {
         <!-- ******************************************************************************************************* -->
 
         <tab-pane :rank="index" :title="server.name || 'New server'" :tab-class="`nyx-jupyter-server-${server.id}`"
-                  v-for="(server, index) in servers" :key="server.id" @shown="selectedServerId = server.id"
+                  v-for="(server, id, index) in configStore.globals.nyxJupyter.servers" :key="id" @shown="selectedServerId = id"
         >
 
             <div class="col-12 lg:col-6 mx-auto">
@@ -155,7 +145,7 @@ const removeServer = () => {
                     <i class="bi bi-plus-lg"></i> Add new server
                 </button>
 
-                <button class="btn-sm btn-solid theme-danger" type="button" :disabled="!selectedServer" @click="removeServer()">
+                <button class="btn-sm btn-solid theme-danger" type="button" :disabled="!configStore.globals.nyxJupyter.servers[selectedServerId]" @click="removeServer()">
                     <i class="bi bi-trash"></i> Delete this server
                 </button>
             </div>
@@ -168,7 +158,7 @@ const removeServer = () => {
 
     <!-- *********************************************************************************************************** -->
 
-    <div class="text-center text-muted" v-if="!servers.length">No Jupyter Server configured.</div>
+    <div class="text-center text-muted" v-if="!Object.keys(configStore.globals.nyxJupyter.servers).length">No Jupyter Server configured.</div>
 
     <!-- *********************************************************************************************************** -->
 
