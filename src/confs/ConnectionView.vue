@@ -145,30 +145,30 @@ const removeServer = () => {
         </tab-pane>
 
         <!-- ******************************************************************************************************* -->
+        <!-- BUTTONS                                                                                                 -->
+        <!-- ******************************************************************************************************* -->
+
+        <template #button>
+
+            <div class="d-flex flex-wrap gap-2">
+                <button class="btn-sm btn-solid theme-primary" type="button" @click="addServer()">
+                    <i class="bi bi-plus-lg"></i> Add new server
+                </button>
+
+                <button class="btn-sm btn-solid theme-danger" type="button" :disabled="!selectedServer" @click="removeServer()">
+                    <i class="bi bi-trash"></i> Delete this server
+                </button>
+            </div>
+
+        </template>
+
+        <!-- ******************************************************************************************************* -->
 
     </nav-tabs>
 
     <!-- *********************************************************************************************************** -->
 
     <div class="text-center text-muted" v-if="!servers.length">No Jupyter Server configured.</div>
-
-    <!-- ******************************************************************************************************* -->
-    <!-- BUTTONS                                                                                                 -->
-    <!-- ******************************************************************************************************* -->
-
-    <template #button>
-
-        <div class="d-flex flex-wrap gap-2">
-            <button class="btn-sm btn-solid theme-primary" type="button" @click="addServer()">
-                <i class="bi bi-plus-lg"></i> Add new server
-            </button>
-
-            <button class="btn-sm btn-solid theme-danger" type="button" :disabled="!selectedServer" @click="removeServer()">
-                <i class="bi bi-trash"></i> Delete this server
-            </button>
-        </div>
-
-    </template>
 
     <!-- *********************************************************************************************************** -->
 
